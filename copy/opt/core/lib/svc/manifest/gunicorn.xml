@@ -19,7 +19,7 @@
       <method_context working_directory='/tmp'>
         <method_environment>
           <envvar name='PATH' value='/opt/local/bin:/opt/local/sbin:/usr/bin:/usr/sbin:/bin'/>
-          <envvar name='PYTHONPATH' value='/opt/local/lib/python3.7/site-packages'/>
+          <envvar name='PYTHONPATH' value='/opt/local/lib/python3.13/site-packages'/>
         </method_environment>
       </method_context>
       <property_group name='config' type='application'>
@@ -31,16 +31,16 @@
       </property_group>
     </instance>
     <instance name='limeade' enabled='false'>
-      <method_context working_directory='/var/www/limeade3'>
+      <method_context working_directory='/opt/limeade3'>
         <method_environment>
           <envvar name='PATH' value='/opt/local/bin:/opt/local/sbin:/usr/bin:/usr/sbin:/bin'/>
         </method_environment>
       </method_context>
       <property_group name='config' type='application'>
         <propval name='app' type='astring' value='limeade3.wsgi:application'/>
-        <propval name='group' type='astring' value='www'/>
+        <propval name='group' type='astring' value='limeade3'/>
         <propval name='listen' type='astring' value='unix:/tmp/limeade3.sock'/>
-        <propval name='user' type='astring' value='www'/>
+        <propval name='user' type='astring' value='limeade3'/>
         <propval name='worker' type='integer' value='1'/>
       </property_group>
     </instance>

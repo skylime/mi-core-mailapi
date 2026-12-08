@@ -6,6 +6,7 @@ PATH=/opt/local/gnu/bin:/opt/local/bin:/opt/local/sbin:/usr/bin:/usr/sbin
 
 # Limeade 3 Version
 L3REL="master"
+L3DIR="/opt/limeade3"
 
 # Munin plugins
 MUNIN_PLUGINS="
@@ -20,19 +21,22 @@ MUNIN_PLUGINS="
 # Exit if any commands fail
 set -o errexit
 
+echo "* Create initial user"
+groupadd limeade3
+useradd -b /opt -s /bin/false -g limeade3 limeade3
+
 echo "* Installing API Server."
-mkdir -p /var/www/limeade3
-curl -L https://github.com/wiedi/limeade3/archive/${L3REL}.tar.gz | gtar xz -C /var/www/limeade3 --strip-components=1
+mkdir -p "${L3DIR}"
+curl -L https://github.com/wiedi/limeade3/archive/${L3REL}.tar.gz | gtar xz -C ${L3DIR} --strip-components=1
 
 echo "* Install Python dependencies."
-pip install -r /var/www/limeade3/req.txt
+gsed -i '/ruff.*/d' ${L3DIR}/req.txt
+pip install -r ${L3DIR}/req.txt
 
-cd /var/www/limeade3
+cd ${L3DIR}
 echo "* Generating Static files."
 ./manage.py collectstatic --noinput
-echo "* Create database."
-./manage.py migrate --noinput
-cd -
+chown -R limeade3:limeade3 ${L3DIR}
 
 echo "* Create ssl folder"
 mkdir -p /opt/local/etc/nginx/ssl

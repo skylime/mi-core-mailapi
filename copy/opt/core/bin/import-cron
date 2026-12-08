@@ -1,7 +1,7 @@
 #!/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/opt/local/sbin:/opt/local/bin:/usr/sbin:/usr/bin:/sbin
 
-cd /var/www/limeade3
+cd /opt/limeade3
 if mdata-get import_urls 1>/dev/null 2>&1; then
 	sudo -u www ./manage.py import $(mdata-get import_urls)
 fi

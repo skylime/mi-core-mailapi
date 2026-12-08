@@ -1,11 +1,11 @@
 {
 	"name":         "core-mailapi",
-	"version":      "20.4.0",
+	"version":      "25.4.0",
 	"description":  "Base core.io image",
 	"organization": "SkyLime",
 	"brand":        "Instance",
 	"homepage":     "https://github.com/skylime/mi-core-mailapi",
-	"base":         "b17e3cc1-5993-4af9-9e5e-70653fa856f6",
+	"base":         "85f29291-a7d4-4ac4-91fb-671bd1dd4fa2",
 	"customer_metadata": {
 		"admin_authorized_keys": {"type": "text", "description": "SSH public authorized key(s) for the admin user"},
 		"root_authorized_keys": {"type": "text", "description": "SSH public authorized key(s) for the root user"},

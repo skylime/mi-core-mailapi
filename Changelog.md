@@ -1,5 +1,23 @@
 # Changelog
 
+## 25.4.0
+
+### New
+
+* Version bump to 2025q4 base image. [Thomas Merkel]
+* Use Python 3.13 as default version for mailapi. [Thomas Merkel]
+* Run limeade3 as own `limeade3` user instead of `www`. [Thomas Merkel]
+* Add extra dataset for the limeade3 database in `/var/db/limeade3`. [Thomas Merkel]
+
+### Fix
+
+* Use correct `X-Forwarded-Proto` header in nginx. [Thomas Merkel]
+
+### Other
+
+* Move limeade3 from `/var/www/limeade3` to `/opt/limeade3`. [Thomas Merkel]
+* Create secret key and run database migration on first boot. [Thomas Merkel]
+
 ## 20.4.0
 
 ### New
